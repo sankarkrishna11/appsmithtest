@@ -29,3 +29,9 @@ jobs:
           echo "Service: ${{ inputs.service_name }}"
           echo "Environment: ${{ inputs.environment }}"
           echo "Dry run: ${{ inputs.dry_run }}"
+
+      - name: Sleep for 45 seconds
+        run: |
+          echo "Sleeping for 45 seconds..."
+          sleep 45
+          echo "Done sleeping. Pipeline finished."
