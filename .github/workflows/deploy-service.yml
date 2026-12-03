@@ -1,0 +1,31 @@
+name: Triggered Service Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      service_name:
+        description: "Target service name"
+        required: true
+        type: string
+      environment:
+        description: "Target environment"
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
+      dry_run:
+        description: "Run without applying changes"
+        required: false
+        type: boolean
+        default: true
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print received form inputs
+        run: |
+          echo "Service: ${{ inputs.service_name }}"
+          echo "Environment: ${{ inputs.environment }}"
+          echo "Dry run: ${{ inputs.dry_run }}"
